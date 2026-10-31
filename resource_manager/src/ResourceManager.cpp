@@ -575,6 +575,7 @@ bool ResourceManager::isSilenceDetectionEnabledVoice = false;
 uint32_t ResourceManager::silenceDetectionDuration = 3000;
 int ResourceManager::max_voice_vol = -1;     /* Variable to store max volume index for voice call */
 bool ResourceManager::isLvacfsEnabled = false;
+bool ResourceManager::isOprecAudrecEnabled = false;
 bool ResourceManager::isSignalHandlerEnabled = false;
 static int haptics_priority;
 bool ResourceManager::isHapticsthroughWSA = false;
@@ -9233,6 +9234,8 @@ int ResourceManager::setConfigParams(struct str_parms *parms)
     ret = setUpdCustomGainParam(parms, value, len);
     ret = setDualMonoEnableParam(parms, value, len);
     ret = setLvacfsEnableParam(parms, value, len);
+    ret = setOprecAudrecEnableParam(parms, value, len);
+    ret = setOplusSpeakerProtectionParam(parms, value, len);
     ret = setSignalHandlerEnableParam(parms, value, len);
     ret = setMuxconfigEnableParam(parms, value, len);
     ret = setUpdDutyCycleEnableParam(parms, value, len);
@@ -9573,6 +9576,70 @@ int ResourceManager::setLvacfsEnableParam(struct str_parms *parms,
     }
 
     PAL_INFO(LOG_TAG, "LVACFS enabled is=%x", isLvacfsEnabled);
+
+    return ret;
+}
+
+int ResourceManager::setOprecAudrecEnableParam(struct str_parms *parms,
+                                 char *value, int len)
+{
+    int ret = -EINVAL;
+
+    if (!value || !parms)
+        return ret;
+
+    ret = str_parms_get_str(parms, AUDIO_PARAMETER_KEY_RECORD_USE_AP_OPREC_AUDREC,
+                                value, len);
+    PAL_INFO(LOG_TAG," value %s", value);
+    if (ret >= 0) {
+        if (value && (!strncmp(value, "enable", sizeof("enable") - 1) ||
+                      !strncmp(value, "true", sizeof("true") - 1)))
+            isOprecAudrecEnabled = true;
+
+        str_parms_del(parms, AUDIO_PARAMETER_KEY_RECORD_USE_AP_OPREC_AUDREC);
+    }
+
+    PAL_INFO(LOG_TAG, "OPREC audrec enabled is=%x", isOprecAudrecEnabled);
+
+    return ret;
+}
+
+
+int ResourceManager::setOplusSpeakerProtectionParam(struct str_parms *parms,
+                                                    char *value, int len)
+{
+    int ret = -EINVAL;
+
+    if (!value || !parms)
+        return ret;
+
+    ret = str_parms_get_str(parms, AUDIO_PARAMETER_KEY_OPLUS_CHECK_SPEAKER,
+                            value, len);
+    if (ret >= 0) {
+        isOplusSpeakerProtectionEnabled =
+            !strncmp(value, "true", sizeof("true") - 1);
+        str_parms_del(parms, AUDIO_PARAMETER_KEY_OPLUS_CHECK_SPEAKER);
+    }
+
+    ret = str_parms_get_str(parms, AUDIO_PARAMETER_KEY_SPEAKER_AUTO_CALIBRATION,
+                            value, len);
+    if (ret >= 0) {
+        isOplusSpeakerAutoCalEnabled =
+            !strncmp(value, "true", sizeof("true") - 1);
+        str_parms_del(parms, AUDIO_PARAMETER_KEY_SPEAKER_AUTO_CALIBRATION);
+    }
+
+    ret = str_parms_get_str(parms, AUDIO_PARAMETER_KEY_LOWBATTERY_SPEAKER_PROFILE,
+                            value, len);
+    if (ret >= 0) {
+        isLowBatterySpeakerProfileEnabled =
+            !strncmp(value, "true", sizeof("true") - 1);
+        str_parms_del(parms, AUDIO_PARAMETER_KEY_LOWBATTERY_SPEAKER_PROFILE);
+    }
+
+    PAL_INFO(LOG_TAG, "Oplus speaker protection enabled=%d auto_cal=%d lowbat=%d",
+             isOplusSpeakerProtectionEnabled, isOplusSpeakerAutoCalEnabled,
+             isLowBatterySpeakerProfileEnabled);
 
     return ret;
 }
@@ -11199,6 +11266,14 @@ int ResourceManager::getParameter(uint32_t param_id, void **param_payload,
 
             *payload_size = sizeof(isLvacfsEnabled);
             **(bool **)param_payload = isLvacfsEnabled;
+        }
+        break;
+        case PAL_PARAM_ID_OPREC_AUDREC:
+        {
+            PAL_INFO(LOG_TAG, "get parameter for OPREC audrec");
+
+            *payload_size = sizeof(isOprecAudrecEnabled);
+            **(bool **)param_payload = isOprecAudrecEnabled;
         }
         break;
         default:
