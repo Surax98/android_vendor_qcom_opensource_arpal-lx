@@ -680,6 +680,9 @@ public:
     static bool isSpeakerProtectionEnabled;
     //Variable to check if multiple sampe rate during combo device supported
     static bool is_multiple_sample_rate_combo_supported;
+    static bool isOplusSpeakerProtectionEnabled;
+    static bool isOplusSpeakerAutoCalEnabled;
+    static bool isLowBatterySpeakerProfileEnabled;
     static bool isHandsetProtectionEnabled;
     static bool isHapticsProtectionEnabled;
     static bool isChargeConcurrencyEnabled;
