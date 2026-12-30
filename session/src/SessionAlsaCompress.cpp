@@ -2312,8 +2312,6 @@ int SessionAlsaCompress::setParameters(Stream *s __unused, int tagId, uint32_t p
                 goto exit;
             }
 
-            if (vdata->no_of_volpair > 1 && sAttr.out_media_config.ch_info.channels > 1) {
-                builder->payloadMultichVolumeConfig(&alsaParamData, &alsaPayloadSize, miid, vdata);
             uint32_t channels = sAttr.out_media_config.ch_info.channels;
             bool useMultichannel = false;
 
@@ -2328,7 +2326,7 @@ int SessionAlsaCompress::setParameters(Stream *s __unused, int tagId, uint32_t p
 
             if (useMultichannel) {
                 multichVolumeSet = true;
-                builder->payloadMultichVolumemConfig(&alsaParamData,
+                builder->payloadMultichVolumeConfig(&alsaParamData,
                         &alsaPayloadSize, miid, vdata,
                         &sAttr.out_media_config.ch_info);
             } else {

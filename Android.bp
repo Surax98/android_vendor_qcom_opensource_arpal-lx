@@ -41,10 +41,10 @@ cc_library_shared {
         "volcano": ["-DWSA_V883X_ADDR"],
         default: [],
     }) + select(soong_config_variable("qtiaudio", "pal_prefer_master_gain"), {
-        true: ["-DPAL_PREFER_MASTER_GAIN"],
+        "true": ["-DPAL_PREFER_MASTER_GAIN"],
         default: [],
     }) + select(soong_config_variable("qtiaudio", "pal_voip_sample_rate_calibration"), {
-        true: ["-DPAL_VOIP_SAMPLE_RATE_CALIBRATION"],
+        "true": ["-DPAL_VOIP_SAMPLE_RATE_CALIBRATION"],
         default: [],
     }) + select(soong_config_variable("qtiaudio", "target_uses_oplus_speaker_protection"), {
         "true": ["-DOPLUS_SPEAKER_PROTECTION"],
@@ -182,6 +182,7 @@ cc_library_shared {
         default: [],
     }) + select(soong_config_variable("ANDROID", "target_board_platform"), {
         "sun": ["libPeripheralStateUtils"],
+        "pineapple": ["libPeripheralStateUtils"],
         default: [],
     }),
 }

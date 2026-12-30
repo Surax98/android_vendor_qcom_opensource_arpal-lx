@@ -11263,6 +11263,8 @@ int ResourceManager::getParameter(uint32_t param_id, void **param_payload,
                     *payload_size = 0;
                 }
             }
+        }
+        break;
         case PAL_PARAM_ID_LVACFS:
         {
             PAL_INFO(LOG_TAG, "get parameter for LVACFS");

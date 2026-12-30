@@ -3224,13 +3224,6 @@ int SessionAlsaPcm::setParameters(Stream *streamHandle, int tagId, uint32_t para
             }
 
 #ifdef PAL_PREFER_MASTER_GAIN
-            if (vdata->no_of_volpair > 1 && sAttr.out_media_config.ch_info.channels > 1 &&
-                    (multichVolumeSet || vdata->no_of_volpair != 2 ||
-                     vdata->volume_pair[0].vol != vdata->volume_pair[1].vol)) {
-                multichVolumeSet = true;
-#else
-            if (vdata->no_of_volpair > 1 && sAttr.out_media_config.ch_info.channels > 1) {
-                builder->payloadMultichVolumeConfig(&paramData, &paramSize, miid, vdata);
             if (channels > 1) {
                 /*
                  * Prefer the master gain while all channels share the same
@@ -3255,7 +3248,7 @@ int SessionAlsaPcm::setParameters(Stream *streamHandle, int tagId, uint32_t para
             useMultichannel = vdata->no_of_volpair > 1 && channels > 1;
 #endif
             if (useMultichannel) {
-                builder->payloadMultichVolumemConfig(&paramData, &paramSize, miid,
+                builder->payloadMultichVolumeConfig(&paramData, &paramSize, miid,
                         vdata, &sAttr.out_media_config.ch_info);
             } else {
                 builder->payloadVolumeConfig(&paramData, &paramSize, miid, vdata);

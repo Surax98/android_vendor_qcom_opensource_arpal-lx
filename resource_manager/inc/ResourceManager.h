@@ -444,7 +444,6 @@ class SoundTriggerEngine;
 class SndCardMonitor;
 class StreamUltraSound;
 class ContextManager;
-class Lvacfs;
 class StreamSensorPCMData;
 class StreamContextProxy;
 class StreamCommonProxy;

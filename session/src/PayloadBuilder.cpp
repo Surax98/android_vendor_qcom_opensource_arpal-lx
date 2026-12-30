@@ -511,8 +511,6 @@ void PayloadBuilder::payloadVolumeConfig(uint8_t** payload, size_t* size,
 }
 
 void PayloadBuilder::payloadMultichVolumeConfig(uint8_t** payload, size_t* size,
-        uint32_t miid, struct pal_volume_data* voldata)
-void PayloadBuilder::payloadMultichVolumemConfig(uint8_t** payload, size_t* size,
         uint32_t miid, struct pal_volume_data* voldata,
         const struct pal_channel_info *ch_info)
 {
@@ -524,7 +522,6 @@ void PayloadBuilder::payloadMultichVolumemConfig(uint8_t** payload, size_t* size
     uint8_t* payloadInfo = NULL;
     std::vector<std::pair<uint32_t, uint32_t>> gains;
     size_t payloadSize = 0, padBytes = 0, mutePayloadSize = 0, mutePadBytes = 0;
-    numChannels = voldata->no_of_volpair;
     uint32_t mute_flag = 1;
 
     if (!payload || !size || !voldata || !voldata->no_of_volpair)
@@ -592,8 +589,6 @@ void PayloadBuilder::payloadMultichVolumemConfig(uint8_t** payload, size_t* size
     for (size_t i = 0; i < gains.size(); i++) {
          volConf->gain_data[i].channel_mask_lsb = gains[i].first;
          volConf->gain_data[i].channel_mask_msb = 0;
-         volConf->gain_data[i].gain = (uint32_t)((voldata->volume_pair[i].vol) *
-                                        (PLAYBACK_MULTI_VOLUME_GAIN * 1.0));
          volConf->gain_data[i].gain = gains[i].second;
          /* set mute flag to 0, if gain is non-zero for any channel */
          if (volConf->gain_data[i].gain != 0)
