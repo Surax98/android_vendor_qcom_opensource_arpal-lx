@@ -161,6 +161,10 @@ cc_library_shared {
             "mink_headers",
             "peripheralstate_headers",
         ],
+        "pineapple": [
+            "mink_headers",
+            "peripheralstate_headers",
+        ],
         default: [],
     }),
 
